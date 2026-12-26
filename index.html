@@ -18,8 +18,6 @@ body {
     color: #29213a;
 }
 
-/* HEADER */
-
 header {
     background: linear-gradient(135deg, #572078, #873bb0);
     color: white;
@@ -52,36 +50,25 @@ header h1 {
     color: #64258a;
 }
 
-/* SHOP SIGNBOARD AREA */
+/* SHOP SIGNBOARD IMAGE */
 
 .signboard {
     margin: 18px auto;
     width: 92%;
     max-width: 1000px;
-    min-height: 150px;
     border-radius: 15px;
-    background: linear-gradient(135deg, #eee1fa, #d5b9ed);
-    border: 2px solid #b58bd3;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 20px;
     overflow: hidden;
+    border: 2px solid #b58bd3;
+    background: #eee1fa;
 }
 
-.signboard h2 {
-    color: #64258a;
-    font-size: 25px;
+.signboard img {
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+    display: block;
 }
-
-.signboard p {
-    margin-top: 8px;
-    color: #59336d;
-    font-size: 14px;
-}
-
-/* COLLECTIONS */
 
 .collections {
     max-width: 1100px;
@@ -124,8 +111,6 @@ header h1 {
     font-size: 17px;
 }
 
-/* FOOTER */
-
 footer {
     margin-top: 35px;
     background: #321447;
@@ -157,17 +142,11 @@ footer p {
     .category img {
         height: 260px;
     }
-
-    .signboard {
-        min-height: 210px;
-    }
 }
 </style>
 </head>
 
 <body>
-
-<!-- SHOP NAME -->
 
 <header>
     <h1>Kalpana Fashion</h1>
@@ -181,16 +160,12 @@ footer p {
     </div>
 </header>
 
-<!-- SHOP SIGNBOARD IMAGE AREA -->
+<!-- SHOP SIGNBOARD IMAGE -->
 
 <section class="signboard">
-    <div>
-        <h2>Kalpana Fashion</h2>
-        <p>கடையின் Signboard Image இங்கே தோன்றும்</p>
-    </div>
+    <img src="kalpana_fashion_banner.jpg"
+    alt="Kalpana Fashion Shop Signboard">
 </section>
-
-<!-- COLLECTIONS -->
 
 <section class="collections">
 
@@ -243,8 +218,6 @@ footer p {
     </div>
 </section>
 
-<!-- FOOTER -->
-
 <footer>
     <h2>Kalpana Fashion</h2>
     <p id="footerText">தையல் | ஆடை விற்பனை</p>
@@ -252,7 +225,6 @@ footer p {
 </footer>
 
 <script>
-
 function changeLanguage(lang) {
 
     document.documentElement.lang = lang;
@@ -275,7 +247,6 @@ function changeLanguage(lang) {
         : item.getAttribute("data-en");
     });
 }
-
 </script>
 
 </body>
