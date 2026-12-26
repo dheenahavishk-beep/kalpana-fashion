@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalpana Fashion</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #faf8ff;
+    color: #29213a;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(135deg, #572078, #873bb0);
+    color: white;
+    padding: 20px 15px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 29px;
+    letter-spacing: 1px;
+}
+
+.language {
+    margin-top: 13px;
+}
+
+.language button {
+    padding: 8px 18px;
+    margin: 3px;
+    border: 1px solid white;
+    border-radius: 20px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.language button.active {
+    background: white;
+    color: #64258a;
+}
+
+/* SHOP SIGNBOARD AREA */
+
+.signboard {
+    margin: 18px auto;
+    width: 92%;
+    max-width: 1000px;
+    min-height: 150px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #eee1fa, #d5b9ed);
+    border: 2px solid #b58bd3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.signboard h2 {
+    color: #64258a;
+    font-size: 25px;
+}
+
+.signboard p {
+    margin-top: 8px;
+    color: #59336d;
+    font-size: 14px;
+}
+
+/* COLLECTIONS */
+
+.collections {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+.collections h2 {
+    text-align: center;
+    color: #64258a;
+    font-size: 25px;
+    margin-bottom: 23px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.category {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(65, 25, 90, 0.12);
+    border: 1px solid #eee2f5;
+}
+
+.category img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.category h3 {
+    text-align: center;
+    padding: 14px 5px;
+    color: #64258a;
+    font-size: 17px;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 35px;
+    background: #321447;
+    color: white;
+    text-align: center;
+    padding: 25px 12px;
+}
+
+footer h2 {
+    font-size: 22px;
+}
+
+footer p {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #eadcf4;
+}
+
+@media (min-width: 700px) {
+    header h1 {
+        font-size: 36px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .category img {
+        height: 260px;
+    }
+
+    .signboard {
+        min-height: 210px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SHOP NAME -->
+
+<header>
+    <h1>Kalpana Fashion</h1>
+
+    <div class="language">
+        <button id="tamilBtn" class="active"
+        onclick="changeLanguage('ta')">தமிழ்</button>
+
+        <button id="englishBtn"
+        onclick="changeLanguage('en')">English</button>
+    </div>
+</header>
+
+<!-- SHOP SIGNBOARD IMAGE AREA -->
+
+<section class="signboard">
+    <div>
+        <h2>Kalpana Fashion</h2>
+        <p>கடையின் Signboard Image இங்கே தோன்றும்</p>
+    </div>
+</section>
+
+<!-- COLLECTIONS -->
+
+<section class="collections">
+
+    <h2 id="collectionTitle">
+        எங்கள் ஆடை வகைகள்
+    </h2>
+
+    <div class="category-grid">
+
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c"
+            alt="Sarees">
+            <h3 data-ta="புடவைகள்" data-en="Sarees">
+                புடவைகள்
+            </h3>
+        </div>
+
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1"
+            alt="Churidar">
+            <h3 data-ta="சுடிதார்" data-en="Churidar">
+                சுடிதார்
+            </h3>
+        </div>
+
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03"
+            alt="Nighties">
+            <h3 data-ta="நைட்டீஸ்" data-en="Nighties">
+                நைட்டீஸ்
+            </h3>
+        </div>
+
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8"
+            alt="Kurtis">
+            <h3 data-ta="குர்த்தி" data-en="Kurtis">
+                குர்த்தி
+            </h3>
+        </div>
+
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d"
+            alt="Other Collections">
+            <h3 data-ta="மற்றவை" data-en="Others">
+                மற்றவை
+            </h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>Kalpana Fashion</h2>
+    <p id="footerText">தையல் | ஆடை விற்பனை</p>
+    <p>© Kalpana Fashion</p>
+</footer>
+
+<script>
+
+function changeLanguage(lang) {
+
+    document.documentElement.lang = lang;
+
+    document.getElementById("tamilBtn")
+    .classList.toggle("active", lang === "ta");
+
+    document.getElementById("englishBtn")
+    .classList.toggle("active", lang === "en");
+
+    document.getElementById("collectionTitle").innerText =
+    lang === "ta" ? "எங்கள் ஆடை வகைகள்" : "Our Collections";
+
+    document.getElementById("footerText").innerText =
+    lang === "ta" ? "தையல் | ஆடை விற்பனை" : "Tailoring | Dress Sales";
+
+    document.querySelectorAll("[data-ta]").forEach(function(item) {
+        item.innerText = lang === "ta"
+        ? item.getAttribute("data-ta")
+        : item.getAttribute("data-en");
+    });
+}
+
+</script>
+
+</body>
+</html>
