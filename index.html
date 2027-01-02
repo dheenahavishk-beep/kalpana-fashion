@@ -12,27 +12,40 @@
     box-sizing: border-box;
 }
 
+/* NATURAL FULL PAGE BACKGROUND */
+
+html {
+    min-height: 100%;
+    background: #fffafd;
+}
+
+html::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.72),
+            rgba(255, 255, 255, 0.72)
+        ),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=90");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background: #fffafd;
+    background: transparent;
     color: #29213a;
-    position: relative;
     min-height: 100vh;
 }
 
-/* SOFT MULTI-COLOR FLORAL BACKGROUND */
-
-.floral-bg {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.20;
-}
-
-/* PREMIUM SHOP HEADER - ORIGINAL DESIGN */
+/* PREMIUM SHOP HEADER */
 
 header {
     background:
@@ -98,44 +111,7 @@ header h1 {
     color: #64258a;
 }
 
-/* THREE COLUMN PAGE */
-
-.page-layout {
-    width: 100%;
-    max-width: 1600px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: minmax(145px, 1fr) minmax(0, 1100px) minmax(145px, 1fr);
-    align-items: start;
-    gap: 12px;
-    padding: 0 12px;
-}
-
-.main-content {
-    min-width: 0;
-}
-
-/* SIDE FASHION DECORATIONS */
-
-.side-design {
-    padding-top: 55px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 38px;
-    position: sticky;
-    top: 15px;
-}
-
-.dress-art {
-    width: 100%;
-    max-width: 190px;
-    height: auto;
-    overflow: visible;
-    filter: drop-shadow(0 5px 7px rgba(100, 50, 90, 0.12));
-}
-
-/* SHOP SIGNBOARD IMAGE - ORIGINAL */
+/* SHOP SIGNBOARD IMAGE */
 
 .signboard {
     margin: 18px auto;
@@ -156,7 +132,7 @@ header h1 {
     display: block;
 }
 
-/* COLLECTIONS - ORIGINAL */
+/* COLLECTIONS */
 
 .collections {
     max-width: 1100px;
@@ -178,7 +154,7 @@ header h1 {
 }
 
 .category {
-    background: white;
+    background: rgba(255, 255, 255, 0.94);
     border-radius: 14px;
     overflow: hidden;
     box-shadow: 0 3px 12px rgba(65, 25, 90, 0.12);
@@ -199,7 +175,7 @@ header h1 {
     font-size: 17px;
 }
 
-/* FOOTER - ORIGINAL */
+/* FOOTER */
 
 footer {
     margin-top: 35px;
@@ -236,25 +212,6 @@ footer p {
     }
 }
 
-/* TABLET */
-
-@media (max-width: 950px) and (min-width: 601px) {
-    .page-layout {
-        grid-template-columns: 100px minmax(0, 1fr) 100px;
-        gap: 5px;
-        padding: 0 5px;
-    }
-
-    .dress-art {
-        max-width: 105px;
-    }
-
-    .side-design {
-        padding-top: 70px;
-        gap: 25px;
-    }
-}
-
 /* MOBILE */
 
 @media (max-width: 600px) {
@@ -273,68 +230,13 @@ footer p {
     .language button {
         padding: 8px 17px;
     }
-
-    .page-layout {
-        display: block;
-        padding: 0;
-    }
-
-    .side-design {
-        display: none;
-    }
-
-    .floral-bg {
-        opacity: 0.13;
-    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- LIGHT NATURAL FLOWER BACKGROUND -->
-
-<svg class="floral-bg" viewBox="0 0 1000 1000"
-preserveAspectRatio="xMidYMid slice"
-xmlns="http://www.w3.org/2000/svg">
-
-<defs>
-    <g id="flower">
-        <ellipse cx="0" cy="-19" rx="9" ry="17" fill="#edb5c9"/>
-        <ellipse cx="19" cy="0" rx="9" ry="17" fill="#f4d19b" transform="rotate(90 19 0)"/>
-        <ellipse cx="0" cy="19" rx="9" ry="17" fill="#c6b5e8"/>
-        <ellipse cx="-19" cy="0" rx="9" ry="17" fill="#edc2a9" transform="rotate(90 -19 0)"/>
-        <circle cx="0" cy="0" r="8" fill="#e8c46b"/>
-    </g>
-</defs>
-
-<g opacity="0.9">
-    <use href="#flower" x="100" y="130"/>
-    <use href="#flower" x="800" y="170" transform="scale(1.3)"/>
-    <use href="#flower" x="260" y="450" transform="scale(0.8)"/>
-    <use href="#flower" x="900" y="620"/>
-    <use href="#flower" x="130" y="830" transform="scale(1.2)"/>
-    <use href="#flower" x="650" y="900"/>
-</g>
-
-<g fill="none" stroke="#9ebd91" stroke-width="4" opacity="0.65">
-    <path d="M0 300 Q100 220 180 350 T340 400"/>
-    <path d="M700 300 Q820 220 950 380 T1100 420"/>
-    <path d="M0 750 Q100 650 220 780"/>
-    <path d="M750 780 Q850 680 1000 820"/>
-</g>
-
-<g fill="#a8c99a" opacity="0.65">
-    <ellipse cx="160" cy="300" rx="22" ry="9" transform="rotate(-35 160 300)"/>
-    <ellipse cx="230" cy="370" rx="22" ry="9" transform="rotate(35 230 370)"/>
-    <ellipse cx="850" cy="330" rx="22" ry="9" transform="rotate(35 850 330)"/>
-    <ellipse cx="920" cy="390" rx="22" ry="9" transform="rotate(-35 920 390)"/>
-    <ellipse cx="140" cy="760" rx="22" ry="9" transform="rotate(35 140 760)"/>
-    <ellipse cx="900" cy="780" rx="22" ry="9" transform="rotate(-35 900 780)"/>
-</g>
-</svg>
-
-<!-- ORIGINAL HEADER - UNCHANGED -->
+<!-- ORIGINAL HEADER -->
 
 <header>
     <div class="header-crown">♛</div>
@@ -352,204 +254,65 @@ xmlns="http://www.w3.org/2000/svg">
     </div>
 </header>
 
-<div class="page-layout">
+<!-- ORIGINAL SHOP SIGNBOARD -->
 
-<!-- LEFT SIDE: DIFFERENT DRESS DESIGNS -->
+<section class="signboard">
+    <img src="kalpana_fashion_banner.jpg"
+    alt="Kalpana Fashion Shop Signboard">
+</section>
 
-<aside class="side-design">
+<!-- ORIGINAL COLLECTIONS -->
 
-    <!-- SAREE -->
+<section class="collections">
 
-    <svg class="dress-art" viewBox="0 0 180 240"
-    xmlns="http://www.w3.org/2000/svg">
-        <path d="M55 28 Q90 10 125 28 L139 60
-        Q118 76 110 105 L145 207
-        Q90 235 35 207 L70 105
-        Q62 76 41 60 Z"
-        fill="#b66a9b" stroke="#86456e" stroke-width="3"/>
-        <path d="M55 30 Q90 53 125 30 L112 65
-        Q90 80 68 65 Z" fill="#f4d49a"/>
-        <path d="M110 65 Q130 90 145 207
-        L122 218 Q115 140 90 90 Z"
-        fill="#e5b45d" stroke="#a97937" stroke-width="2"/>
-        <path d="M50 195 Q90 213 130 195"
-        fill="none" stroke="#f8dca1" stroke-width="5"/>
-        <path d="M66 110 L114 110 M57 145 L124 145"
-        stroke="#f6d7a0" stroke-width="3"/>
-        <circle cx="90" cy="85" r="5" fill="#f8d58a"/>
-    </svg>
+    <h2 id="collectionTitle">
+        எங்கள் ஆடை வகைகள்
+    </h2>
 
-    <!-- CHURIDAR -->
+    <div class="category-grid">
 
-    <svg class="dress-art" viewBox="0 0 180 240"
-    xmlns="http://www.w3.org/2000/svg">
-        <path d="M60 25 L120 25 L139 90
-        L120 103 L115 210 L95 210
-        L90 115 L85 210 L65 210
-        L60 103 L41 90 Z"
-        fill="#8a9bcf" stroke="#596a9c" stroke-width="3"/>
-        <path d="M60 25 L90 45 L120 25
-        L110 83 L70 83 Z" fill="#e9b8cc"/>
-        <path d="M70 83 L110 83 L115 105
-        L65 105 Z" fill="#f1d49b"/>
-        <path d="M90 45 L90 83"
-        stroke="#f7e3b5" stroke-width="3"/>
-        <path d="M66 120 L114 120 M68 145 L112 145"
-        stroke="#d9d9f3" stroke-width="3"/>
-        <circle cx="90" cy="92" r="4" fill="#fff0b8"/>
-    </svg>
-
-    <!-- NIGHTY -->
-
-    <svg class="dress-art" viewBox="0 0 180 240"
-    xmlns="http://www.w3.org/2000/svg">
-        <path d="M62 25 Q90 45 118 25
-        L137 58 Q120 76 118 100
-        L151 210 Q90 235 29 210
-        L62 100 Q60 76 43 58 Z"
-        fill="#91b9a8" stroke="#548879" stroke-width="3"/>
-        <path d="M62 25 Q90 55 118 25
-        L105 75 Q90 90 75 75 Z"
-        fill="#f5d5a3"/>
-        <path d="M45 58 L70 80 M135 58 L110 80"
-        stroke="#f6e7c8" stroke-width="5"/>
-        <path d="M45 175 Q90 190 135 175"
-        fill="none" stroke="#f4d9aa" stroke-width="4"/>
-        <circle cx="90" cy="105" r="5" fill="#f8e3b2"/>
-    </svg>
-
-</aside>
-
-<!-- CENTRAL WEBSITE CONTENT -->
-
-<main class="main-content">
-
-    <!-- ORIGINAL SHOP BANNER -->
-
-    <section class="signboard">
-        <img src="kalpana_fashion_banner.jpg"
-        alt="Kalpana Fashion Shop Signboard">
-    </section>
-
-    <!-- ORIGINAL COLLECTIONS -->
-
-    <section class="collections">
-
-        <h2 id="collectionTitle">
-            எங்கள் ஆடை வகைகள்
-        </h2>
-
-        <div class="category-grid">
-
-            <div class="category">
-                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c"
-                alt="Sarees">
-                <h3 data-ta="புடவைகள்" data-en="Sarees">
-                    புடவைகள்
-                </h3>
-            </div>
-
-            <div class="category">
-                <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1"
-                alt="Churidar">
-                <h3 data-ta="சுடிதார்" data-en="Churidar">
-                    சுடிதார்
-                </h3>
-            </div>
-
-            <div class="category">
-                <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03"
-                alt="Nighties">
-                <h3 data-ta="நைட்டீஸ்" data-en="Nighties">
-                    நைட்டீஸ்
-                </h3>
-            </div>
-
-            <div class="category">
-                <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8"
-                alt="Kurtis">
-                <h3 data-ta="குர்த்தி" data-en="Kurtis">
-                    குர்த்தி
-                </h3>
-            </div>
-
-            <div class="category">
-                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d"
-                alt="Other Collections">
-                <h3 data-ta="மற்றவை" data-en="Others">
-                    மற்றவை
-                </h3>
-            </div>
-
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c"
+            alt="Sarees">
+            <h3 data-ta="புடவைகள்" data-en="Sarees">
+                புடவைகள்
+            </h3>
         </div>
-    </section>
 
-</main>
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1"
+            alt="Churidar">
+            <h3 data-ta="சுடிதார்" data-en="Churidar">
+                சுடிதார்
+            </h3>
+        </div>
 
-<!-- RIGHT SIDE: DIFFERENT DRESS DESIGNS -->
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03"
+            alt="Nighties">
+            <h3 data-ta="நைட்டீஸ்" data-en="Nighties">
+                நைட்டீஸ்
+            </h3>
+        </div>
 
-<aside class="side-design">
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8"
+            alt="Kurtis">
+            <h3 data-ta="குர்த்தி" data-en="Kurtis">
+                குர்த்தி
+            </h3>
+        </div>
 
-    <!-- KURTI -->
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d"
+            alt="Other Collections">
+            <h3 data-ta="மற்றவை" data-en="Others">
+                மற்றவை
+            </h3>
+        </div>
 
-    <svg class="dress-art" viewBox="0 0 180 240"
-    xmlns="http://www.w3.org/2000/svg">
-        <path d="M62 25 L118 25 L140 65
-        L121 83 L113 215 L67 215
-        L59 83 L40 65 Z"
-        fill="#d98b76" stroke="#a85c4e" stroke-width="3"/>
-        <path d="M62 25 L90 45 L118 25
-        L105 72 L75 72 Z" fill="#f4d9a4"/>
-        <path d="M75 72 L105 72 L113 215
-        L67 215 Z" fill="#e8a18a"/>
-        <path d="M90 45 L90 190"
-        stroke="#f9e2b9" stroke-width="3"/>
-        <path d="M67 120 L113 120 M68 160 L112 160"
-        stroke="#f6d8a9" stroke-width="3"/>
-        <circle cx="90" cy="90" r="4" fill="#f8e3b1"/>
-    </svg>
-
-    <!-- PARTY DRESS -->
-
-    <svg class="dress-art" viewBox="0 0 180 240"
-    xmlns="http://www.w3.org/2000/svg">
-        <path d="M66 25 L114 25 L127 65
-        L143 100 L165 210 Q90 238 15 210
-        L37 100 L53 65 Z"
-        fill="#9d83c6" stroke="#6f5798" stroke-width="3"/>
-        <path d="M66 25 Q90 48 114 25
-        L105 65 L75 65 Z" fill="#f3d59d"/>
-        <path d="M53 65 Q90 95 127 65"
-        fill="none" stroke="#f4d9a8" stroke-width="5"/>
-        <path d="M37 100 Q90 135 143 100"
-        fill="none" stroke="#e9c4ec" stroke-width="4"/>
-        <path d="M28 185 Q90 210 152 185"
-        fill="none" stroke="#e9c4ec" stroke-width="4"/>
-        <circle cx="90" cy="75" r="5" fill="#fff0b9"/>
-    </svg>
-
-    <!-- LONG NIGHTY -->
-
-    <svg class="dress-art" viewBox="0 0 180 240"
-    xmlns="http://www.w3.org/2000/svg">
-        <path d="M62 25 Q90 40 118 25
-        L135 58 Q120 80 119 105
-        L150 215 Q90 235 30 215
-        L61 105 Q60 80 45 58 Z"
-        fill="#d5a1b9" stroke="#a96d8a" stroke-width="3"/>
-        <path d="M62 25 Q90 55 118 25
-        L105 70 Q90 85 75 70 Z"
-        fill="#f5d9a9"/>
-        <path d="M45 58 L75 85 M135 58 L105 85"
-        stroke="#f6e6cb" stroke-width="4"/>
-        <path d="M37 185 Q90 205 143 185"
-        fill="none" stroke="#f7e2b5" stroke-width="4"/>
-        <circle cx="90" cy="105" r="5" fill="#f5dfa9"/>
-    </svg>
-
-</aside>
-
-</div>
+    </div>
+</section>
 
 <!-- ORIGINAL FOOTER -->
 
